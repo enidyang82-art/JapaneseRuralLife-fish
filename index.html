@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--dim)}footer p
 </style>
 <main class="band" id="v-grill" hidden>
 <p id="sum"><span><b id="tot">0</b>隻烤魚庫存</span><span><b id="can">0</b>組現在可以湊成</span></p>
+<h2>$250 組合</h2><div class="sets" id="g250"></div>
 <h2>$160 組合</h2><div class="sets" id="g160"></div>
 <h2>$100 組合</h2><div class="sets" id="g100"></div>
 <h2>還沒有組合的魚</h2><div class="sets" id="g0"></div>
@@ -191,7 +192,7 @@ draw();
 const N=[3,5,8,10,15,20,25,30,35,45,60,80,110,135,170,210,250,300,350,'滿級'].map((n,i)=>[i+1,n,300+5*Math.floor(i/2),10+Math.ceil(i/2)]);
 $('lv').innerHTML=[N.slice(0,10),N.slice(10)].map(a=>`<table><thead><tr><th>等級<th>升級所需<th>你的體力<th>每次點擊傷害</tr></thead><tbody>${a.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
 // 烤魚組合：英文名對照上面的清單，* 代表鹽烤
-const G={160:['Herabuna+*Nijimasu','*Oyanirami+*Ayu','*Oshurokoma+*Higai'],100:['Ugui+Wakasagi','Iwana+Kajika','Aburahaya+Zezera','Amago+Otanago','Ezo Iwana+Oikawa','Kamatsuka+Kawamushi','Himemasu+Yamame','Haze+Hasu'],0:['Sake','Ito']};
+const G={160:['Herabuna+*Nijimasu','*Oyanirami+*Ayu'],250:['*Oshurokoma+*Higai'],100:['Ugui+Wakasagi','Iwana+Kajika','Aburahaya+Zezera','Amago+Otanago','Ezo Iwana+Oikawa','Kamatsuka+Kawamushi','Himemasu+Yamame','Haze+Hasu'],0:['Sake','Ito']};
 const zh=e=>F.find(f=>f[1]===e)[0],key=e=>e.replace(' ','-'),nw=e=>st.n[e]||0,od=e=>st.o[e]||0,num=e=>od(e)+nw(e),clamp=v=>Math.min(999,Math.max(0,Math.floor(+v)||0)),sets=[];
 for(const g in G)$('g'+g).innerHTML=G[g].map(l=>{const m=l.split('+').map(x=>x.replace('*',''));let i=-1;if(+g)i=sets.push(m)-1;
  return `<div class="set">${l.split('+').map(x=>{const e=x.replace('*',''),z=zh(e);return `<div class="m2"><span>${x[0]==='*'?'<em>鹽烤</em>':''}<strong>${z}</strong> <small>共 <b data-sum="${e}"></b> 隻・<span data-raw="${e}"></span></small></span>${[['o','原本就有'],['n','後來烤的']].map(([k,n])=>`<span class="w"><label for="${k}-${key(e)}">${n}</label><span class="q"><button data-e="${e}" data-t="${k}" data-d="-1" aria-label="${z}${n}減 1">−</button><input id="${k}-${key(e)}" data-e="${e}" data-t="${k}" type="number" inputmode="numeric" min="0" max="999"><button data-e="${e}" data-t="${k}" data-d="1" aria-label="${z}${n}加 1">＋</button></span></span>`).join('')}</div>`}).join('')}${i<0?'':`<div class="end"><span id="c-${i}"></span><button id="u-${i}" data-set="${i}">用掉一組</button></div>`}</div>`}).join('');
